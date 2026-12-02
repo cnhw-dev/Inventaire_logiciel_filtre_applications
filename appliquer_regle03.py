@@ -49,6 +49,7 @@ from pathlib import Path
 import openpyxl
 
 from colonnes import aligner, index_colonnes, valeur
+from sauvegarde import sauvegarder_avec_retry
 
 BASE_DIR = Path(__file__).resolve().parent
 WORKBOOK = BASE_DIR / "User_Workstation_App_Associations_Consolidated.xlsx"
@@ -375,7 +376,7 @@ def main():
                 if m and int(m.group(3)) != fin:
                     ws.auto_filter.ref = f"{m.group(1)}:{m.group(2)}{fin}"
 
-            wb.save(WORKBOOK)
+            sauvegarder_avec_retry(wb, WORKBOOK)
         finally:
             wb.close()
             del wb

@@ -59,6 +59,7 @@ from openpyxl.worksheet.filters import AutoFilter
 from openpyxl.worksheet.table import Table, TableStyleInfo
 
 from colonnes import index_colonnes, valeur
+from sauvegarde import sauvegarder_avec_retry
 
 BASE_DIR = Path(__file__).resolve().parent
 WORKBOOK = BASE_DIR / "User_Workstation_App_Associations_Consolidated.xlsx"
@@ -290,7 +291,7 @@ def appliquer(analyses):
             ws.freeze_panes = "A2"
             total += nb_lignes
 
-        wb.save(WORKBOOK)
+        sauvegarder_avec_retry(wb, WORKBOOK)
         print(f"\n  Vérification OK : {total} ligne(s) triée(s) sur "
               f"{len(analyses)} onglet(s), aucune perte.")
         print("  Classeur sauvegardé.")

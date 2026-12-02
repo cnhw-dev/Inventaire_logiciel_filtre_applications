@@ -64,6 +64,7 @@ from pathlib import Path
 import openpyxl
 
 from colonnes import index_colonnes
+from sauvegarde import sauvegarder_avec_retry
 
 BASE_DIR = Path(__file__).resolve().parent
 WORKBOOK = BASE_DIR / "User_Workstation_App_Associations_Consolidated.xlsx"
@@ -307,7 +308,7 @@ def appliquer(nom_source, entete, idx_lieu, total_attendu):
         # secteurs jusqu'à « Non défini » inclusivement.
         idx = wb.sheetnames.index(NON_DEFINI)
         wb.move_sheet(NON_DEFINI, offset=len(wb.sheetnames) - 1 - idx)
-        wb.save(WORKBOOK)
+        sauvegarder_avec_retry(wb, WORKBOOK)
         print(f"\n  Vérification OK : {total_deplace} lignes déplacées, aucune perte.")
         print(f"  Onglet source « {nom_source} » supprimé. Classeur sauvegardé.")
         print(f"  « {NON_DEFINI} » positionné en dernier onglet du classeur.")
@@ -425,7 +426,7 @@ def appliquer_departements(idx_dept, total_attendu):
             nd.delete_rows(2, nd.max_row - 1)
         for row in conservees:
             nd.append(row)
-        wb.save(WORKBOOK)
+        sauvegarder_avec_retry(wb, WORKBOOK)
         print(
             f"\n  Vérification OK : {total_deplace} lignes reclassées, "
             f"{len(conservees)} conservées dans « {NON_DEFINI} »."
