@@ -144,7 +144,8 @@ _INBOX_SUBSTRINGS = (
     "local experience pack",
     "speech pack",
     "speech translation pack",
-    "ink handwriting",  # Ajout pour exclure Microsoft Ink Handwriting Recognition
+    "ink handwriting",
+    "ink.handwriting", 
 )
 
 # --- C) Applications in-box Windows 11 (correspondance exacte) ---------------
