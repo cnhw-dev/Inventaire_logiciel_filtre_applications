@@ -1,6 +1,7 @@
 """
 appliquer_regle06.py — Applique la Règle 6 (exclusions spécifiques de
-composantes Autodesk, Adobe, Citrix, Python et autres) sur les onglets de
+composantes Autodesk, Adobe, Citrix, Python, outils pour la santé et
+autres) sur les onglets de
 secteurs de « User_Workstation_App_Associations_Consolidated.xlsx »
 (jusqu'à l'onglet « Non défini » inclusivement).
 
@@ -48,6 +49,10 @@ Ajouts à la liste du MD (validés avec l'utilisateur) :
 - « ArcGIS Pro - Module linguistique* » (trait d’union « - »);
 - « ArcGIS Pro – Module linguistique* » (tiret long « – »);
 - « ArcGIS Pro 3.6 Patch* ».
+- « FortiToken », « HYP2003-RAMQ » et « !SecurSante* » (outils pour la
+  santé — nouvelle catégorie « Santé »; le wildcard « !SecurSante* »
+  couvre les deux libellés réels « !SecurSante » et
+  « !SecurSante_Authentification », décision validée).
 
 Comportement (calqué sur appliquer_regle05.py) :
 1. Génère d'abord la liste détaillée des applications correspondantes
@@ -193,6 +198,17 @@ _MOTIFS = {
         "ArcGIS Pro – Module linguistique*",
         "ArcGIS Pro 3.6 Patch*",
     ],
+    "Santé": [
+        # Outils pour la santé (ajouts validés) : composantes
+        # d'authentification et de sécurité rattachées aux applications
+        # cliniques. Le wildcard « !SecurSante* » couvre les deux libellés
+        # réels « !SecurSante » et « !SecurSante_Authentification »
+        # (décision validée); « FortiToken » et « HYP2003-RAMQ » sont des
+        # libellés exacts et uniques dans l'extraction actuelle.
+        "!SecurSante*",
+        "FortiToken",
+        "HYP2003-RAMQ",
+    ],
 }
 
 # Applications CONSERVÉES malgré les motifs généraux « *AutoCAD* » et
@@ -309,7 +325,8 @@ def main():
 
     parser = argparse.ArgumentParser(
         description="Applique la Règle 6 (exclusions spécifiques de "
-                    "composantes Autodesk, Adobe, Citrix, Python et autres).")
+                    "composantes Autodesk, Adobe, Citrix, Python, outils "
+                    "pour la santé et autres).")
     parser.add_argument("--dry-run", action="store_true",
                         help="Simulation : affiche les résultats sans modifier le classeur.")
     args = parser.parse_args()
