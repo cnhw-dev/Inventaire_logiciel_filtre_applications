@@ -245,6 +245,10 @@ _EXTRAS_SUBSTRINGS = (
     "vp9videoextensions",
     "webmediaextensions",
     "webpimageextension",
+    # Variantes françaises des extensions média Microsoft
+    "extension d'image heif",          # Extension d'image HEIF
+    "extension d'image webp",          # Extension d'image WebP
+    "extensions de vidéo hevc",        # Extensions de vidéo HEVC du fabricant de l'appareil
     # Composantes et applis système Microsoft / Windows
     "applicationcompatibilityenhancements",
     "bingsearch",
