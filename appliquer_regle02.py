@@ -143,6 +143,10 @@ _MS_INBOX_SUBSTRINGS = (
     "devhome",                 # Microsoft Windows DevHome
     "dev home",                # Dev Home (Preview)
     "soundrecorder",           # Microsoft WindowsSoundRecorder
+    "windows sound recorder",  # Windows Sound Recorder
+    "windows calculator",      # Windows Calculator
+    "windows camera",          # Windows Camera
+    "windows clock",           # Windows Clock
     "xbox",                    # Microsoft XboxApp, XboxIdentityProvider, XboxSpeechToTextOverlay
     "yourphone",               # Microsoft YourPhone (Phone Link)
     "zune",                    # Microsoft ZuneMusic, Microsoft ZuneVideo
